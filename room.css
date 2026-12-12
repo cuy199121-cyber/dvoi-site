@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{--orange:#ff5b22;--paper:#faf8f3;--ink:#191919;--line:#dedad2}
+:root{--orange:#ff5b22;--paper:#000;--ink:#faf8f3;--line:#333;color-scheme:dark}
 body{margin:0 auto;width:min(1160px,90%);background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif;letter-spacing:-.04em}
 a{color:inherit;text-decoration:none}
 header,nav,#work{display:flex;align-items:center;justify-content:space-between}
@@ -13,21 +13,21 @@ h1 img{width:100%}
 .hero p{margin:22px auto 0;font-size:clamp(15px,1.55vw,21px);font-weight:650;letter-spacing:-.055em}
 #work{border-top:1px solid var(--line);padding:24px 0}
 h2{margin:0;font-size:clamp(23px,2.25vw,33px);letter-spacing:-.06em;line-height:1.25}
-sup{font:bold 15px monospace;color:#b83b0e}
-#work span,small{font-size:14px;color:#68625e}
+sup{font:bold 15px monospace;color:var(--orange)}
+#work span,small{font-size:14px;color:#bcbab7}
 section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 32px}
 .game img{width:100%;aspect-ratio:1024/500;border-radius:22px;transition:transform .3s}
 .game div{padding:20px 2px 0}
 .game h2{margin:6px 0 10px}
-.game p{color:#57524e;margin:0 0 20px}
-.game b{display:inline-block;padding:10px 22px;border-radius:30px;background:var(--ink);color:white;font-size:14px}
+.game p{color:#d0ceca;margin:0 0 20px}
+.game b{display:inline-block;padding:10px 22px;border-radius:30px;background:var(--ink);color:var(--paper);font-size:14px}
 .query{grid-column:1/-1;display:grid;grid-template-columns:58% 1fr;align-items:center;gap:5%}
 .query div{padding:0 8% 0 0}
 .query b,.game:hover b{background:var(--orange);color:#191919}
 a:focus-visible{box-shadow:0 0 0 3px var(--orange)}
-nav a:hover,footer a:hover{color:#b43a0f}
+nav a:hover,footer a:hover{color:var(--orange)}
 @media(prefers-reduced-motion:no-preference){.game:hover img{transform:translateY(-5px)}}
-footer{margin-top:90px;padding:52px 0 40px;border-top:1px solid var(--line);font-size:14px;color:#595452}
+footer{margin-top:90px;padding:52px 0 40px;border-top:1px solid var(--line);font-size:14px;color:#bcbab7}
 strong{font-size:30px;color:var(--ink)}
 footer a,#privacy a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 hr{border:0;border-top:1px solid var(--line);margin:36px 0}
