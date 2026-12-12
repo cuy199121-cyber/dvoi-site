@@ -1,4 +1,9 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="구피 키우기"><meta name="theme-color" content="#123a33"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="../case02/no-selection.css"></head><body>
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="구피 키우기"><meta name="theme-color" content="#123a33"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="../case02/no-selection.css"><style>
+#webAd{border:0;border-radius:20px;background:#123a33;color:white;padding:28px;text-align:center;width:min(88vw,340px)}
+#webAd::backdrop{background:#000c}
+#webAd button{margin-top:12px}
+#webAd button:disabled{opacity:.65}
+</style></head><body><dialog id="webAd" aria-labelledby="adHeading"><h2 id="adHeading">테스트 광고</h2><p id="adMsg"></p><button class="btn green" id="adDone"></button><button class="btn stone" id="adCancel">보상 없이 닫기</button></dialog>
 <title>구피 키우기</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -291,7 +296,7 @@ h2{font-family:var(--f-display);margin:0;text-wrap:balance;text-align:center;fon
         </div>
         <div class="chips" id="resTro"></div>
         <p class="hint" id="resNext"></p>
-        <button class="btn green" id="againBtn">한 판 더!</button>
+        <button class="btn gold" id="rewardReplay">테스트 광고 보고 시작 동전 10배</button><button class="btn green" id="againBtn">한 판 더!</button>
         <div class="row"><button class="btn stone" id="shareBtn">점수 복사</button><button class="btn stone" id="menuBtn">메뉴</button></div>
       </div></div>
     </div>
@@ -1200,8 +1205,32 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=showMenu);
 $('pauseBtn').onclick=()=>{if(!G||G.over||paused)return;paused=true;show('pause')};
 $('resumeBtn').onclick=()=>{show(null);paused=false;last=performance.now()};
 $('quitBtn').onclick=()=>{if(G&&G.endless&&!G.over){endGame(false);return}G=null;showMenu()};
-$('againBtn').onclick=()=>start(G?.mode||'lake');
-$('menuBtn').onclick=showMenu;
+function webTestAd(reward,done){
+ const dialog=$('webAd'),button=$('adDone');
+ if(dialog.open)return;
+ let left=3;
+ $('adMsg').textContent=reward?'끝까지 보면 다음 판을 동전 1,500개로 시작해요.':'다음 화면으로 이동합니다.';
+ $('adCancel').hidden=!reward;
+ $('adCancel').onclick=()=>dialog.close('cancel');
+ button.disabled=true;
+ button.textContent=left+'초';
+ const timer=setInterval(()=>{
+   if(--left>0){button.textContent=left+'초';return}
+   clearInterval(timer);
+   button.disabled=false;
+   button.textContent=reward?'보상 받고 시작':'계속';
+ },1000);
+ button.onclick=()=>dialog.close('complete');
+ dialog.returnValue='';
+ dialog.onclose=()=>{
+   clearInterval(timer);
+   if(!reward||dialog.returnValue==='complete')done();
+ };
+ dialog.showModal();
+}
+$('rewardReplay').onclick=()=>webTestAd(true,()=>{start(G?.mode||'lake');G.money=1500;syncHud()});
+$('againBtn').onclick=()=>webTestAd(false,()=>start(G?.mode||'lake'));
+$('menuBtn').onclick=()=>webTestAd(false,showMenu);
 const tutGo=()=>{show(null);paused=false;last=performance.now();beep(523,.1,'triangle',.05);setTimeout(()=>beep(784,.15,'triangle',.05),90)};
 const tutDone=()=>{if(tutFromGame){S.tut2=true;save();tutGo()}else showMenu()};
 $('tutLeft').onclick=()=>{if(tutPage){tutPage--;renderTut()}else tutDone()};
