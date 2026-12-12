@@ -1,0 +1,30 @@
+/* Prevent the WebView's blue touch and focus flash throughout the game. */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent!important}
+*:focus,*:focus-visible{outline:none!important;outline-offset:0!important}
+::selection{background:transparent}
+::-moz-selection{background:transparent}
+button,[role="button"]{-webkit-user-select:none;user-select:none}
+
+/* Keep Korean phrases together and distribute short passages across lines. */
+html body :is(p, blockquote, figcaption, h1, h2, h3, .speech-line, .case02-pre,
+  .case02-feedback-toast, .bubble, .evidence-sticky, [role="dialog"], dialog) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* The mark and circular outline share the button's border-box center. */
+html body button:is(#hubMenuClose, .case02-notebook-close,
+  [aria-label="창문 닫기"], [aria-label="CCTV 닫기"], [aria-label="확대 닫기"]) {
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-origin: border-box;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 24px 24px;
+}
+html body #hubMenuClose .gui-icon { display: none; }
